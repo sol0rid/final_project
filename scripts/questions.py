@@ -29,10 +29,9 @@ def q5_corr_age_vs_diet(m):
 def q6_corr_geo_vs_diet(m):
     woolly = m[m["Genus_Species"] == "Mammuthus primigenius"]
 
-    print("Correlation between mammoth's geolocation and its diet: ", woolly["Latitude"].corr(woolly["δ15N"]).round(5))
-    print("Correlation between mammoth's geolocation and its diet: ", woolly["Latitude"].corr(woolly["δ13C"]).round(5)) 
+    print("Correlation between mammoth's geolocation and its diet (δ15N): ", woolly["Latitude"].corr(woolly["δ15N"]).round(5))
+    print("Correlation between mammoth's geolocation and its diet (δ13C): ", woolly["Latitude"].corr(woolly["δ13C"]).round(5)) 
     
 def q7_last_survivors(m):
     print("Youngest mammoth date per gep: \n", m.groupby("Geolocation")["Date"].min().sort_values())
 
-    
